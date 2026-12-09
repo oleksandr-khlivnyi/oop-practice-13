@@ -1,0 +1,111 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Vehicle {
+protected:
+    string name;
+    int speed;
+
+public:
+    Vehicle(string n, int s) {
+        name = n;
+        speed = s;
+    }
+
+    virtual ~Vehicle() {}
+
+    virtual void output() {
+        cout << "Name: " << name << endl;
+        cout << "Speed: " << speed << " km/h" << endl;
+    }
+};
+
+class Auto : public Vehicle {
+private:
+    int seats;
+
+public:
+    Auto(string n, int s, int a) : Vehicle(n, s) {
+        seats = a;
+    }
+
+    ~Auto() {}
+
+    void output() {
+        Vehicle::output();
+        cout << "Seats: " << seats << endl;
+    }
+};
+
+class Truck : public Vehicle {
+private:
+    int capacity;
+
+public:
+    Truck(string n, int s, int c) : Vehicle(n, s) {
+        capacity = c;
+    }
+
+    ~Truck() {}
+
+    void output() {
+        Vehicle::output();
+        cout << "Capacity: " << capacity << " kg" << endl;
+    }
+};
+
+class Boat : public Vehicle {
+private:
+    int length;
+
+public:
+    Boat(string n, int s, int l) : Vehicle(n, s) {
+        length = l;
+    }
+
+    ~Boat() {}
+
+    void output() {
+        Vehicle::output();
+        cout << "Length: " << length << " m" << endl;
+    }
+};
+
+class Plane : public Vehicle {
+private:
+    int height;
+
+public:
+    Plane(string n, int s, int h) : Vehicle(n, s) {
+        height = h;
+    }
+
+    ~Plane() {}
+
+    void output() {
+        Vehicle::output();
+        cout << "Altitude: " << height << " m" << endl;
+    }
+};
+
+int main() {
+    Auto car("BMW", 250, 5);
+    Truck truck("MAN", 120, 10000);
+    Boat boat("Yamaha", 80, 7);
+    Plane plane("Boeing", 900, 11000);
+
+    car.output();
+    cout << endl;
+
+    truck.output();
+    cout << endl;
+
+    boat.output();
+    cout << endl;
+
+    plane.output();
+
+    return 0;
+}
